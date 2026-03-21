@@ -12,14 +12,12 @@ load_dotenv()
 path=(os.environ.get('MYPATH'))
 
 # initiating train and validation sets
-#data_train = torch.load(path[:-4]+"train.pt", map_location="cpu")
-data_train = torch.load(path[:-4]+"test+with_sigma_0_1.pt", map_location="cpu")
+data_train = torch.load(path[:-4]+"train.pt", map_location="cpu")
 X_train = data_train["X"]
 Y_train = data_train["Y"]
 meta_train = data_train["meta"]
 
-#data_val= torch.load(path[:-4]+"val.pt", map_location="cpu")
-data_val = torch.load(path[:-4]+"val+with_sigma_0_1.pt", map_location="cpu")
+data_val= torch.load(path[:-4]+"val.pt", map_location="cpu")
 X_val = data_val["X"]
 Y_val = data_val["Y"]
 meta_val = data_val["meta"]
@@ -37,9 +35,13 @@ loss_fn=nn.BCEWithLogitsLoss()
 opt=torch.optim.Adam(cnn_net.parameters(),lr=0.001) 
 
 def run_epoch(model, data_loader,loss_fn, opt,train):
+  
+  """Runs one full epoch. If train=True, performs backpropagation.
+    Returns average loss over the dataset."""
+  
   if train==True:
       model.train()
-      opt !=None
+      assert opt is not None, "optimizer required for training"
   else:
       model.eval()        
   running_loss = 0.0 
@@ -64,7 +66,7 @@ num_epochs=20
 
 train_losses = []
 val_losses=[]
-best_epoch=int
+best_epoch=0
 best_val_loss=float("inf")
 for epoch in range(num_epochs):
     train_epoch_loss= run_epoch(cnn_net,train_loader,loss_fn, opt,train=True)
@@ -76,7 +78,7 @@ for epoch in range(num_epochs):
     if best_val_loss>val_epoch_loss:
         best_val_loss=val_epoch_loss  
         best_epoch=epoch
-        torch.save(cnn_net.state_dict(), "best_model+with_sigma_0_1.pth")  
+        torch.save(cnn_net.state_dict(), "best_model.pth")  
     val_losses.append(val_epoch_loss)  
 print("Train losses= ", [f"{n:.4f}" for n in train_losses])
 print("validation losses= ",[f"{n:.4f}" for n in val_losses])
@@ -89,7 +91,7 @@ training_log = {
     "batch_size": batch_s,
     "learning_rate": 0.001,
     "num_epochs": num_epochs }
-torch.save(training_log, "training_log+with_sigma_0_1.pt.pt")
+torch.save(training_log, "training_log.pt")
 
 plt.figure()
 plt.plot(train_losses,label='train')
@@ -99,6 +101,6 @@ plt.ylabel("loss")
 plt.title("Learning curves")
 plt.legend()
 
-plt.savefig(f"learning_curves_with_{num_epochs}_epochs+with_sigma_0_1.pt.png", dpi=300, bbox_inches="tight")
+plt.savefig(f"learning_curves_with_{num_epochs}_epochs.png", dpi=300, bbox_inches="tight")
 
 plt.show()

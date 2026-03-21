@@ -1,3 +1,10 @@
+"""
+Builds the master index CSV from raw MATLAB data directories.
+Performs animal-level train/val/test split (70/15/15) and records
+waveform paths, latency and amplitude annotations, stimulus type, and split assignment.
+Output: make_index_peaks.csv (excluded from version control)
+"""
+
 import os
 import pandas as pd
 from scipy.io import loadmat

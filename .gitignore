@@ -211,5 +211,6 @@ __marimo__/
 
 # Anus stuff
 *.pt
-
+*.csv
+*.pth
 Data/

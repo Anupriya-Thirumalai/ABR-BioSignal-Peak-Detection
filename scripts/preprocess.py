@@ -154,6 +154,6 @@ if __name__ == "__main__":
 
 
     out_path = path[:-4]+ f"{split_name}.pt"
-    #out_path = path[:-4]+ f"{split_name}+with_sigma_0_1.pt"
+    
     torch.save(dataset, out_path)
  
