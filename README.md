@@ -167,7 +167,7 @@ ABR-BioSignal-Peak-Detection/
 
 Anupriya Thirumalai
 PhD in Neuroscience, University of Göttingen
-[LinkedIn](https://www.linkedin.com/in/anupriyathirumalai) | [GitHub](https://github.com/Anupriya-Thirumalai)
+[LinkedIn](https://www.linkedin.com/in/anupriyathirumalai) | [ORCID](https://orcid.org/0000-0002-3624-0343)
 
 ---
 
